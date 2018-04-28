@@ -2,6 +2,10 @@
 
 LinearRegressionEngine preprocesses, then performs multiple linear regression on data supplied to it by the user.
 
+### Namespace
+
+`EasyRegression.Core`
+
 ### Usage
 
 ```cs
@@ -9,6 +13,7 @@ using EasyRegression.Core;
 
 ...
 
+// Set up input data
 double[][] x = _someXData;
 double[] y = _someYData;
 double[] x0 = _someXDataToPredict;
@@ -16,23 +21,23 @@ double[] x0 = _someXDataToPredict;
 // Create instance of the linearRegressionEngine
 IRegressionEngine linearRegression = new LinearRegressionEngine();
 
-// Create a matrix from the x training data
-Matrix<double> xData = new Matrix<double>(x);
+// Create a training model from the x training data and y data
+var trainingModel = new TrainingModel<double>(x, y);
 
-// Train the model with the x and y data
-linearRegression.Train(xData, y);
+// Train the model with the training data
+linearRegression.Train(trainingModel);
 
-// predict value y0 based on input x0
+// Predict value y0 based on input x0
 double y0 = linearRegression.Predict(x0);
+
+// Serialise regression engine to json string
+string serialised = linearRegression.Serialise();
+
+// Deserialise json string to LinearRegressionEngine instance
+IRegressionEngine deserialised = LinearRegressionEngine.Deserialise(serialised);
 ```
 
 ### Properties
-
-`private IPreprocessor _preprocessor`  
-Holds the preprocessor instance. `Preprocessor` by default.
-
-`private IOptimiser _optimiser`  
-Holds the optimiser instance. `BatchGradientDescentOptimiser` by default.
 
 ### Methods
 
